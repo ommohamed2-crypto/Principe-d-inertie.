@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Principe d’inertie – Physique</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root{
+  --bleu:#1a237e;
+  --vert:#2e7d32;
+  --orange:#f9a825;
+  --fond:#f4f6fb;
+}
+
+body{
+  margin:0;
+  font-family:Segoe UI, sans-serif;
+  background:var(--fond);
+  color:#333;
+}
+
+header{
+  background:linear-gradient(135deg,#1a237e,#3949ab);
+  color:white;
+  padding:40px 20px;
+  text-align:center;
+}
+
+header h1{
+  font-size:2.4rem;
+}
+
+section{
+  background:white;
+  margin:30px auto;
+  padding:30px;
+  max-width:1100px;
+  border-radius:12px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+  color:var(--bleu);
+  border-bottom:3px solid var(--bleu);
+  padding-bottom:8px;
+}
+
+.photo{
+  width:100%;
+  border-radius:10px;
+  margin:20px 0;
+}
+
+/* TABLEAU */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:20px;
+}
+
+th,td{
+  padding:12px;
+  border:1px solid #ddd;
+  text-align:center;
+}
+
+th{
+  background:#e8eaf6;
+  color:#1a237e;
+}
+
+/* QUIZ */
+.quiz{
+  background:#f1f8e9;
+  padding:25px;
+  border-radius:10px;
+}
+
+.progress{
+  height:10px;
+  background:#ddd;
+  border-radius:5px;
+  overflow:hidden;
+  margin-bottom:15px;
+}
+
+.bar{
+  height:100%;
+  width:0%;
+  background:var(--vert);
+  transition:0.4s;
+}
+
+.quiz button{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  background:var(--bleu);
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+}
+
+.quiz button:hover{
+  background:#283593;
+}
+
+/* CARTE MENTALE */
+.mindmap{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+}
+
+.node{
+  background:#e3f2fd;
+  padding:20px;
+  border-radius:50%;
+  width:160px;
+  height:160px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+  100%{transform:scale(1)}
+}
+
+footer{
+  text-align:center;
+  padding:20px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1><i class="fas fa-atom"></i> Principe d’inertie</h1>
+<p>Physique – Tronc Commun Scientifique</p>
+</header>
+
+<section>
+<h2>Situation réelle</h2>
+<img class="photo" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="Moto mouvement">
+<p>Lors d’un freinage brutal, le conducteur est projeté vers l’avant.</p>
+</section>
+
+<section>
+<h2>Forces appliquées</h2>
+<table>
+<tr>
+<th>Force</th><th>Origine</th><th>Direction</th>
+</tr>
+<tr>
+<td>Poids P</td><td>Terre</td><td>Verticale ↓</td>
+</tr>
+<tr>
+<td>Réaction R</td><td>Sol</td><td>Verticale ↑</td>
+</tr>
+</table>
+</section>
+
+<section class="quiz">
+<h2>Quiz rapide</h2>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<p><strong>Question :</strong> Si ∑F = 0 alors le mouvement est :</p>
+
+<button onclick="check(true)">Rectiligne uniforme</button>
+<button onclick="check(false)">Accéléré</button>
+
+<p id="result"></p>
+</section>
+
+<section>
+<h2>Carte mentale – Principe d’inertie</h2>
+<div class="mindmap">
+  <div class="node"><i class="fas fa-dot-circle"></i><br>Centre d’inertie</div>
+  <div class="node"><i class="fas fa-arrows-alt-h"></i><br>MRU</div>
+  <div class="node"><i class="fas fa-balance-scale"></i><br>∑F = 0</div>
+  <div class="node"><i class="fas fa-globe"></i><br>Référentiel galiléen</div>
+</div>
+</section>
+
+<footer>
+<p>© Pr. AANIBA Abdelhalim – Physique</p>
+</footer>
+
+<script>
+let progress=0;
+function check(correct){
+  const bar=document.getElementById("bar");
+  const res=document.getElementById("result");
+  if(correct){
+    progress=100;
+    bar.style.width="100%";
+    res.innerHTML="✅ Bonne réponse !";
+  }else{
+    res.innerHTML="❌ Réessaie.";
+  }
+}
+</script>
+
+</body>
+</html>
